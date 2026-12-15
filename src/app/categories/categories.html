@@ -1,0 +1,16 @@
+<h1>Categories</h1>
+
+@for (category of categories(); track category) {
+
+  <div class="category-card">
+
+    <h2>{{ category }}</h2>
+
+    <button [routerLink]="['/products']"
+            [queryParams]="{category: category}">
+      View Products
+    </button>
+
+  </div>
+
+}

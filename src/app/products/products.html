@@ -1,0 +1,41 @@
+<h1>Products</h1>
+
+<div class="filters">
+  <input [(ngModel)]="searchName" placeholder="Search Products">
+  <select [(ngModel)]="selectedColor">
+    <option value="">All Colors</option>
+    @for (color of colors(); track color) {
+      <option [value]="color">{{ color }}</option>
+    }
+  </select>
+  <label>Min Price <input type="number" [(ngModel)]="minPrice"></label>
+  <label>Max Price <input type="number" [(ngModel)]="maxPrice"></label>
+  <label><input type="checkbox" [(ngModel)]="availableOnly"> Available Only</label>
+  <label><input type="checkbox" [(ngModel)]="discountOnly"> Discount Only</label>
+  <select [(ngModel)]="sortType">
+    <option value="">Default</option>
+    <option value="asc">Lowest to Highest</option>
+    <option value="desc">Highest to Lowest</option>
+  </select>
+</div>
+
+<div class="products">
+  @for (product of searchProducts(); track product.id) {
+    <div class="product-card">
+      @if (product.image) { <img [src]="product.image" width="150" alt=""> }
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.price }} JD</p>
+      <p>{{ product.category }} - {{ product.color }}</p>
+      <p>{{ product.available ? 'Available' : 'Out of Stock' }}</p>
+      @if (product.discountPercent > 0) {
+        <p>Discount: {{ product.discountPercent }}%</p>
+      }
+      <button [routerLink]="['/products', product.id]">View Details</button>
+      <button [disabled]="!product.available" (click)="cartService.addToCart(product)">
+        Add to Cart
+      </button>
+    </div>
+  } @empty {
+    <h2>No Products Found</h2>
+  }
+</div>

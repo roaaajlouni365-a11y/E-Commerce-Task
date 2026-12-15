@@ -1,0 +1,54 @@
+<h1>Checkout</h1>
+
+@if (!orderSuccess()) {
+
+  <h2>Order Summary</h2>
+
+  @for (item of cartItems(); track item.product.id) {
+
+    <div class="order-item">
+
+      <h3>{{ item.product.name }}</h3>
+
+      <p>Price: {{ cartService.getUnitPrice(item.product) }} JD</p>
+
+      <p>Quantity: {{ item.quantity }}</p>
+
+      <p>Total: {{ cartService.getItemTotal(item) }} JD</p>
+
+    </div>
+
+  }
+
+  <h2>Total Price: {{ cartService.getTotal() }} JD</h2>
+
+  <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()">
+
+    <input type="text" name="customerName" [(ngModel)]="customerName" placeholder="Full Name" required>
+
+    <input type="email" name="email" [(ngModel)]="email" placeholder="Email" required email>
+
+    <input type="text" name="phone" [(ngModel)]="phone" placeholder="Phone" required>
+
+    <input type="text" name="address" [(ngModel)]="address" placeholder="Address" required>
+
+    <label><input type="checkbox" name="jopacc" [(ngModel)]="jopaccSelected" required> JoPACC (Demo payment)</label>
+    <p>Demo only. No money will be transferred.</p>
+    <button type="submit" [disabled]="checkoutForm.invalid || cartItems().length === 0">
+      Place Order
+    </button>
+
+  </form>
+
+  <button routerLink="/cart">Back to Cart</button>
+
+}
+@else {
+
+  <h2 style="color: green;">Order Placed Successfully!</h2>
+
+  <p>Thank you, {{ customerName }}</p>
+
+  <button routerLink="/products">Continue Shopping</button>
+
+}

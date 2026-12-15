@@ -1,0 +1,45 @@
+<h1>Shopping Cart</h1>
+
+@for (item of cartItems(); track item.product.id) {
+
+  <div>
+
+    @if (item.product.image) {
+      <img [src]="item.product.image" width="150">
+    }
+
+    <h2>{{ item.product.name }}</h2>
+
+    <p>Price: {{ cartService.getUnitPrice(item.product) }} JD</p>
+
+    <button (click)="cartService.decreaseQuantity(item.product.id)">
+      -
+    </button>
+
+    <span>{{ item.quantity }}</span>
+
+    <button (click)="cartService.increaseQuantity(item.product.id)">
+      +
+    </button>
+
+    <p>Total: {{ cartService.getItemTotal(item) }} JD</p>
+
+    <button (click)="cartService.removeFromCart(item.product.id)">
+      Remove
+    </button>
+
+  </div>
+
+} @empty {
+
+  <h2>Cart is Empty</h2>
+
+}
+
+<h2>Total Price: {{ cartService.getTotal() }} JD</h2>
+
+<button (click)="cartService.clearCart()">
+  Clear Cart
+</button>
+
+<button routerLink="/checkout"> Checkout</button>

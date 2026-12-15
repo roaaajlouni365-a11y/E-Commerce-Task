@@ -1,11 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { CartService } from './services/cart';
 
 @Component({
   selector: 'app-root',
   standalone: false,
-  styleUrl: './app.css',
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('glowskin');
+  cartService = inject(CartService);
+  cartCount = computed(() => this.cartService.cartItems().reduce((total, item) => total + item.quantity, 0));
+
+  title = 'E-Commerce';
+
 }

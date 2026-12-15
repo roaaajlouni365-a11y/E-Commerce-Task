@@ -1,0 +1,20 @@
+@if (product(); as p) {
+  <div class="details">
+    @if (p.image) { <img [src]="p.image" width="150" alt=""> }
+    @if (p.image === '/images/cream.jpg') {
+      <p>Photo by Shixart1985, <a href="https://commons.wikimedia.org/wiki/File:Cosmetic_jar_with_light_pink_product_displayed_on_a_textured_background.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+    }
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.description }}</p>
+    <p>Price: {{ p.price }} JD</p>
+    <p>Color: {{ p.color }}</p>
+    <p>Category: {{ p.category }}</p>
+    <p>{{ p.available ? 'Available' : 'Out of Stock' }}</p>
+    @if (p.discountPercent > 0) {
+      <p>Discount: {{ p.discountPercent }}%</p>
+    }
+    <button [disabled]="!p.available" (click)="cartService.addToCart(p)">Add to Cart</button>
+    <button routerLink="/cart">View Cart</button>
+    <button routerLink="/products">Back to Products</button>
+  </div>
+}

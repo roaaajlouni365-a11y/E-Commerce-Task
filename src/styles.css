@@ -1,1 +1,2 @@
-/* You can add global styles to this file, and also import other style files */
+body { margin: 0; font-family: Arial, sans-serif; background: #fff1f5; }
+button { cursor: pointer; padding: 6px 12px; background: #f8c8dc; border: 1px solid #e6a9c2; }

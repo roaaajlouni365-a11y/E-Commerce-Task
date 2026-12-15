@@ -1,0 +1,5 @@
+:host { display: block; padding: 20px; }
+.filters { margin-bottom: 20px; }
+input, select { margin: 5px; padding: 5px; }
+.products { display: flex; flex-wrap: wrap; gap: 15px; }
+.product-card { border: 1px solid #ccc; padding: 15px; }
